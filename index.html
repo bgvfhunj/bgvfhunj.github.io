@@ -471,8 +471,8 @@ body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,t
     // Абзацы письма. Можно использовать <em>текст</em> для золотого акцента.
     letterParagraphs: [
       'Пусть этот год будет к тебе так же добр, как ты — к этому миру. Пусть сбывается даже то, о чём ты никому не рассказываешь, а каждый день приносит повод улыбнуться.',
-      'А я под бой курантов загадаю своё. Оно очень простое: чтобы в моём новом году было как можно больше <em>тебя</em>. Твоего смеха, твоих сообщений, наших случайных разговоров.',
-      'И, может быть, однажды ты поймёшь, почему я так часто о тебе думаю… Впрочем, кажется, ты уже догадываешься.&nbsp;😉'
+      'А ещё я очень рад, что мы с тобой недавно встретились. Эта встреча стала одной из самых радостных в этом году.',
+      'Есть у меня одно очень тёплое чувство, которое я пока не решаюсь назвать вслух. Но, кажется, ты уже догадываешься…&nbsp;😉'
     ],
 
     // Приписка после письма (оставь пустым, если не нужна)
@@ -481,8 +481,15 @@ body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,t
     // Подпись (например, твоё имя). Пусто — подписи не будет.
     signature: '',
 
-    // Включить нежную музыку (запускается после нажатия «Открыть подарок»)
-    music: true
+    // Музыка (запускается после нажатия «Открыть подарок»)
+    music: true,
+
+    // Фоновая песня: положи файл рядом с index.html в папку assets (например, assets/music.mp3).
+    // Если файла нет или он не открылся — автоматически играет встроенная музыкальная шкатулка.
+    musicFile: 'assets/music.mp3',
+
+    // Громкость песни: от 0 до 1 (на iPhone громкость регулируется только кнопками телефона)
+    musicVolume: 0.6
   };
 
   /* =====================================================================
@@ -739,6 +746,149 @@ body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,t
     }
 
     return { start, stop, suspend, resume };
+  })();
+
+  /* =====================================================================
+     ФОНОВАЯ МУЗЫКА: песня из assets/ или запасная музыкальная шкатулка
+     ===================================================================== */
+  const AudioEngine = (() => {
+    let song = null;
+    let songFailed = !CONFIG.musicFile;
+    let mode = null; // 'song' | 'synth' | null
+    let wantPlaying = false;
+    let fadeTimer = null;
+    let fadeToken = 0;
+    const parsedVol = Number(CONFIG.musicVolume);
+    const songVolume = Number.isFinite(parsedVol) ? clamp(parsedVol, 0, 1) : 0.6;
+
+    function stopFade() {
+      fadeToken++;
+      if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    }
+
+    function fadeTo(el, target, ms, done) {
+      stopFade();
+      const token = fadeToken;
+      let from = 0;
+      try { from = Number(el.volume); if (!Number.isFinite(from)) from = 0; } catch (e) {}
+      if (ms <= 0) {
+        try { el.volume = target; } catch (e) {}
+        if (done) done();
+        return;
+      }
+      const t0 = performance.now();
+      fadeTimer = setInterval(() => {
+        if (token !== fadeToken) return;
+        const k = Math.min(1, (performance.now() - t0) / ms);
+        try { el.volume = from + (target - from) * k; } catch (e) {}
+        if (k >= 1) {
+          clearInterval(fadeTimer); fadeTimer = null;
+          if (done) done();
+        }
+      }, 40);
+    }
+
+    function handleSongError() {
+      if (songFailed && (mode === 'synth' || mode === null)) return;
+      songFailed = true;
+      stopFade();
+      if (song) {
+        try { song.pause(); } catch (e) {}
+        song = null;
+      }
+      if (wantPlaying) {
+        mode = 'synth';
+        Music.start();
+      } else {
+        mode = null;
+      }
+      updateMusicBtn();
+    }
+
+    function ensureSong() {
+      if (song || songFailed) return song;
+      if (!CONFIG.musicFile) { songFailed = true; return null; }
+      const a = new Audio();
+      a.preload = 'auto';
+      a.loop = true;
+      try { a.volume = 0; } catch (e) {}
+      a.addEventListener('error', handleSongError);
+      a.src = CONFIG.musicFile;
+      song = a;
+      return a;
+    }
+
+    function playSynth() {
+      mode = 'synth';
+      stopFade();
+      Music.start();
+    }
+
+    function playSong() {
+      const a = ensureSong();
+      if (!a) { playSynth(); return; }
+      mode = 'song';
+      stopFade();
+      try { a.volume = 0; } catch (e) {}
+      let p = null;
+      try { p = a.play(); } catch (e) { if (a.error) { handleSongError(); return; } }
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // Если файл не найден/не декодируется — сработает error и включится шкатулка.
+          // Если просто не хватило жеста (autoplay) — запустим при следующем касании.
+          if (a && a.error) handleSongError();
+        });
+      }
+      fadeTo(a, songVolume, 1600);
+    }
+
+    function enable() {
+      wantPlaying = true;
+      if (mode === 'synth' || (!mode && songFailed)) {
+        playSynth();
+      } else {
+        playSong();
+      }
+      updateMusicBtn();
+    }
+
+    function disable() {
+      wantPlaying = false;
+      if (mode === 'song' && song) {
+        const a = song;
+        fadeTo(a, 0, 320, () => {
+          if (!wantPlaying && mode === 'song' && song === a) {
+            try { a.pause(); } catch (e) {}
+          }
+        });
+      }
+      Music.stop();
+      updateMusicBtn();
+    }
+
+    function resume() {
+      if (!wantPlaying) return;
+      if (mode === 'song' && song) {
+        if (song.paused) {
+          let p = null;
+          try { p = song.play(); } catch (e) { return; }
+          if (p && typeof p.catch === 'function') p.catch(() => { if (song && song.error) handleSongError(); });
+          fadeTo(song, songVolume, 700);
+        }
+      } else if (mode === 'synth') {
+        Music.resume();
+      }
+    }
+
+    function pauseForHidden() {
+      if (mode === 'song' && song) {
+        stopFade();
+        try { song.pause(); } catch (e) {}
+      }
+      Music.suspend();
+    }
+
+    return { enable, disable, resume, pauseForHidden };
   })();
 
   /* =====================================================================
@@ -1690,7 +1840,7 @@ body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,t
     body.classList.add('started');
     intro.classList.add('hidden');
     intro.setAttribute('aria-hidden', 'true');
-    if (musicWanted) Music.start();
+    if (musicWanted) AudioEngine.enable();
     updateMusicBtn();
     resetView(false);
     kickHeart(0.7);
@@ -1750,7 +1900,7 @@ body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,t
     musicBtn.addEventListener('click', () => {
       musicWanted = !musicWanted;
       updateMusicBtn();
-      if (musicWanted) Music.start(); else Music.stop();
+      if (musicWanted) AudioEngine.enable(); else AudioEngine.disable();
     });
     resetBtn.addEventListener('click', () => resetView(true));
 
@@ -1759,12 +1909,12 @@ body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,t
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) Music.suspend();
-      else if (started && musicWanted) Music.resume();
+      if (document.hidden) AudioEngine.pauseForHidden();
+      else if (started && musicWanted) AudioEngine.resume();
     });
 
     // возобновляем звук после сворачивания/звонка на телефоне
-    const wakeAudio = () => { if (started && musicWanted) Music.resume(); };
+    const wakeAudio = () => { if (started && musicWanted) AudioEngine.resume(); };
     document.addEventListener('touchstart', wakeAudio, { passive: true });
     document.addEventListener('click', wakeAudio);
 
