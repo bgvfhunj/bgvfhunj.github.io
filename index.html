@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06040f">
+<title>С Новым годом! ✨</title>
+<meta name="description" content="Маленький новогодний подарок ✨">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+/* ================= ШРИФТЫ (локальные, с кириллицей) ================= */
+@font-face{
+  font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('assets/manrope-cyr.woff2') format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('assets/manrope-lat.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Playfair Display';font-style:italic;font-weight:600 800;font-display:swap;
+  src:url('assets/playfair-italic-cyr.woff2') format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:'Playfair Display';font-style:italic;font-weight:600 800;font-display:swap;
+  src:url('assets/playfair-italic-lat.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ================= БАЗА ================= */
+:root{
+  --ink:#fff5e9;
+  --muted:rgba(255,244,232,.72);
+  --faint:rgba(255,244,232,.46);
+  --gold:#ffd393;
+  --gold-deep:#ffb86b;
+  --rose:#ff7da4;
+  --rose-hot:#ff4d87;
+  --violet:#b8a4ff;
+  --stroke:rgba(255,218,170,.24);
+  --ease:cubic-bezier(.22,.85,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;height:100%;background:#05030d;color:var(--ink);overflow:hidden;overscroll-behavior:none;}
+body{
+  position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;
+  font-family:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif;
+  font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-user-select:none;user-select:none;
+}
+button{font:inherit;color:inherit;}
+.grad{
+  background:linear-gradient(100deg,#fff3dc 0%,#ffd493 38%,#ff9bb5 78%,#ff7fa8 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.spark-svg{fill:currentColor;display:inline-block;vertical-align:middle;}
+
+/* ================= ФОН ================= */
+.bg{
+  position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:radial-gradient(130% 95% at 50% 0%,#2a175c 0%,#170c3c 30%,#0b0622 58%,#05030f 100%);
+}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(85% 70% at 50% 46%,transparent 35%,rgba(3,1,9,.58) 100%);
+}
+.blob{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;}
+.blob.a{width:78vmax;height:78vmax;left:-34vmax;top:-40vmax;background:radial-gradient(circle,rgba(255,86,140,.42) 0%,rgba(255,86,140,.12) 38%,transparent 68%);animation:blobA 22s ease-in-out infinite alternate;}
+.blob.b{width:64vmax;height:64vmax;right:-30vmax;top:6%;background:radial-gradient(circle,rgba(255,180,105,.34) 0%,rgba(255,150,105,.1) 40%,transparent 68%);animation:blobB 27s ease-in-out infinite alternate;}
+.blob.c{width:72vmax;height:72vmax;left:-12vmax;bottom:-42vmax;background:radial-gradient(circle,rgba(124,100,255,.38) 0%,rgba(124,100,255,.1) 42%,transparent 70%);animation:blobC 24s ease-in-out infinite alternate;}
+@keyframes blobA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
+@keyframes blobB{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-7vmax,5vmax,0) scale(.94)}}
+@keyframes blobC{from{transform:translate3d(0,0,0) scale(.96)}to{transform:translate3d(6vmax,-6vmax,0) scale(1.1)}}
+
+/* ================= 3D-КАНВАС ================= */
+#scene{
+  position:fixed;inset:0;width:100%;height:100%;z-index:2;display:block;
+  touch-action:none;outline:none;opacity:0;cursor:grab;
+  transition:opacity 1.6s ease;
+}
+#scene.ready{opacity:1;}
+#scene.pointing{cursor:pointer;}
+#scene.grabbing{cursor:grabbing;}
+@media (hover:none){#scene{cursor:default;}}
+
+/* ================= ВЕРХНЯЯ ПАНЕЛЬ ================= */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:7;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 0;
+  pointer-events:none;opacity:0;visibility:hidden;
+  transition:opacity .9s ease .25s,visibility 0s linear 1.15s;
+}
+body.started .topbar{opacity:1;visibility:visible;transition:opacity .9s ease .25s,visibility 0s linear 0s;}
+.brand{
+  display:flex;align-items:center;gap:8px;
+  font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(255,240,222,.76);text-shadow:0 2px 14px rgba(0,0,0,.65);
+  padding-left:.26em;white-space:nowrap;
+}
+.brand .spark-svg{width:12px;height:12px;color:var(--gold);filter:drop-shadow(0 0 6px rgba(255,200,120,.7));}
+.brand-year{color:var(--gold);letter-spacing:.18em;opacity:.9;}
+.top-actions{display:flex;align-items:center;gap:9px;pointer-events:auto;}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;padding:0;
+  border:1px solid rgba(255,222,184,.22);background:rgba(20,13,44,.42);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:rgba(255,244,232,.88);cursor:pointer;
+  transition:transform .2s var(--ease),background .3s,border-color .3s,opacity .3s;
+}
+.icon-btn:hover{background:rgba(43,27,86,.55);border-color:rgba(255,222,184,.4);}
+.icon-btn:active{transform:scale(.9);}
+.icon-btn:focus-visible{outline:2px solid rgba(255,226,180,.8);outline-offset:3px;}
+.icon-btn svg{width:17px;height:17px;display:block;}
+.icon-btn .ic-off{display:none;}
+.icon-btn.off{opacity:.62;}
+.icon-btn.off .ic-on{display:none;}
+.icon-btn.off .ic-off{display:block;}
+
+/* ================= ИНТРО ================= */
+.intro{
+  position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 16px);
+  overflow-y:auto;
+  background:radial-gradient(95% 75% at 50% 48%,rgba(8,4,22,.12) 0%,rgba(6,3,16,.5) 62%,rgba(4,2,10,.82) 100%);
+  transition:opacity .95s ease,visibility 0s linear .95s;
+}
+.intro.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.intro-card{
+  position:relative;width:min(100%,416px);padding:38px 26px 28px;border-radius:34px;text-align:center;overflow:hidden;
+  background:linear-gradient(164deg,rgba(52,32,94,.74) 0%,rgba(26,15,56,.82) 52%,rgba(13,8,31,.9) 100%);
+  border:1px solid rgba(255,218,170,.22);
+  box-shadow:0 36px 90px rgba(0,0,0,.6),0 0 90px rgba(255,90,135,.12),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.03);
+  -webkit-backdrop-filter:blur(20px) saturate(1.25);backdrop-filter:blur(20px) saturate(1.25);
+  transition:transform .95s var(--ease),opacity .7s ease;
+}
+.intro.hidden .intro-card{transform:translateY(-16px) scale(1.03);opacity:0;}
+.intro-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.85;
+  background-image:
+    radial-gradient(circle at 14% 18%,rgba(255,255,255,.6) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 86% 12%,rgba(255,220,170,.65) 0 1.2px,transparent 1.9px),
+    radial-gradient(circle at 79% 83%,rgba(255,255,255,.4) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 23% 77%,rgba(255,190,210,.5) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 57% 5%,rgba(255,255,255,.42) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 8% 52%,rgba(255,215,170,.45) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 93% 57%,rgba(200,185,255,.45) 0 1px,transparent 1.6px);
+}
+.intro-card::after{
+  content:"";position:absolute;left:-30%;right:-30%;top:-55%;height:100%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(255,150,170,.17),transparent 70%);
+}
+.intro-card > *{position:relative;z-index:1;}
+.up{animation:introUp 1s var(--ease) both;animation-delay:var(--d,0s);}
+@keyframes introUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none;}}
+.orn{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:16px;color:var(--gold);}
+.orn .line{height:1px;width:44px;background:linear-gradient(90deg,transparent,rgba(255,211,147,.65));}
+.orn .line.r{transform:scaleX(-1);}
+.orn .spark-svg{width:21px;height:21px;filter:drop-shadow(0 0 9px rgba(255,200,120,.75));}
+.orn .spark-svg.small{width:9px;height:9px;opacity:.75;}
+.eyebrow{
+  margin:0 0 12px;padding-left:.34em;
+  font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--gold);opacity:.92;
+}
+.intro-title{
+  margin:0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+  font-size:clamp(2.9rem,min(15.5vw,12.2vh),4.8rem);line-height:.96;letter-spacing:-.02em;
+  color:#fff4e2;
+}
+.intro-title .grad{display:inline-block;line-height:1.06;padding-bottom:.14em;margin-bottom:-.12em;filter:drop-shadow(0 0 28px rgba(255,130,140,.25));}
+.intro-sub{
+  margin:18px auto 26px;max-width:286px;
+  font-size:14.5px;line-height:1.62;font-weight:400;letter-spacing:.005em;color:rgba(255,244,232,.78);
+}
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:none;cursor:pointer;isolation:isolate;
+  font-family:inherit;font-weight:700;font-size:15px;letter-spacing:.01em;
+  padding:16px 28px;border-radius:999px;text-decoration:none;overflow:hidden;
+  transition:transform .25s var(--ease),box-shadow .35s ease,filter .3s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn svg{width:17px;height:17px;flex:none;}
+.btn.primary{
+  color:#31101e;
+  background:linear-gradient(112deg,#ffe3ad 0%,#ffc680 30%,#ff91ac 68%,#ff6f9f 100%);
+  box-shadow:0 14px 38px rgba(255,105,140,.34),0 1px 0 rgba(255,255,255,.55) inset,0 -2px 10px rgba(160,40,75,.28) inset;
+}
+.btn.primary::after{
+  content:"";position:absolute;z-index:-1;top:-25%;bottom:-25%;left:0;width:36%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  transform:translateX(-160%) skewX(-20deg);animation:sheen 5.8s ease-in-out infinite;
+}
+.btn.primary:hover{filter:brightness(1.04);}
+.btn.primary:active{transform:scale(.955);}
+.btn:focus-visible{outline:2px solid rgba(255,226,180,.85);outline-offset:4px;}
+@keyframes sheen{0%,58%{transform:translateX(-160%) skewX(-20deg)}86%,100%{transform:translateX(380%) skewX(-20deg)}}
+.intro-note{margin:13px 0 0;height:14px;font-size:10.5px;font-weight:500;letter-spacing:.1em;color:rgba(255,244,232,.42);}
+
+/* ================= HUD СНИЗУ ================= */
+.hud{
+  position:fixed;left:0;right:0;bottom:0;z-index:6;
+  display:flex;flex-direction:column;align-items:center;gap:13px;
+  padding:0 18px calc(env(safe-area-inset-bottom,0px) + 22px);
+  pointer-events:none;opacity:0;transform:translateY(14px);
+  transition:opacity .9s ease .4s,transform .9s var(--ease) .4s;
+}
+body.started .hud{opacity:1;transform:none;}
+body.modal-open .hud{opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s ease;}
+.hud > *{pointer-events:auto;}
+.hud-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 26px 14px 22px;border-radius:999px;
+  border:1px solid rgba(255,218,170,.4);
+  background:linear-gradient(135deg,rgba(55,34,98,.62),rgba(22,13,48,.66));
+  color:#fff4e4;font-weight:600;font-size:14.5px;letter-spacing:.02em;cursor:pointer;
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
+  box-shadow:0 12px 36px rgba(0,0,0,.42),0 0 34px rgba(255,100,140,.14),inset 0 1px 0 rgba(255,255,255,.14);
+  transition:transform .25s var(--ease),border-color .3s,box-shadow .35s;
+  animation:ctaGlow 3.8s ease-in-out infinite;
+}
+.hud-btn:hover{border-color:rgba(255,225,180,.7);}
+.hud-btn:active{transform:scale(.955);}
+.hud-btn:focus-visible{outline:2px solid rgba(255,226,180,.8);outline-offset:4px;}
+.hud-btn svg{width:18px;height:18px;fill:#ff7ca5;filter:drop-shadow(0 0 6px rgba(255,100,150,.75));}
+@keyframes ctaGlow{
+  0%,100%{box-shadow:0 12px 36px rgba(0,0,0,.42),0 0 34px rgba(255,100,140,.14),inset 0 1px 0 rgba(255,255,255,.14);}
+  50%{box-shadow:0 12px 36px rgba(0,0,0,.42),0 0 52px rgba(255,100,140,.3),inset 0 1px 0 rgba(255,255,255,.14);}
+}
+.hint{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px 9px;
+  max-width:100%;padding:8px 15px;border-radius:999px;
+  background:rgba(8,5,20,.3);border:1px solid rgba(255,255,255,.06);
+  font-size:10.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;line-height:1.4;
+  color:rgba(255,244,232,.58);text-align:center;
+  transition:opacity .9s ease;
+}
+.hint.fade{opacity:.3;}
+.hint .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,211,147,.7);flex:none;}
+
+/* ================= ПИСЬМО ================= */
+.modal{
+  position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);
+  visibility:hidden;opacity:0;transition:opacity .45s ease,visibility 0s linear .45s;
+}
+.modal.open{visibility:visible;opacity:1;transition:opacity .45s ease,visibility 0s linear 0s;}
+.modal-backdrop{
+  position:absolute;inset:0;
+  background:radial-gradient(85% 65% at 50% 42%,rgba(24,12,50,.46) 0%,rgba(4,2,10,.76) 100%);
+  -webkit-backdrop-filter:blur(12px) saturate(1.1);backdrop-filter:blur(12px) saturate(1.1);
+}
+.letter-card{
+  position:relative;width:min(100%,430px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(255,210,160,.25) transparent;
+  padding:34px 25px 27px;border-radius:30px;text-align:center;
+  background:linear-gradient(170deg,rgba(48,30,86,.95) 0%,rgba(25,15,52,.97) 55%,rgba(14,9,32,.985) 100%);
+  border:1px solid rgba(255,218,170,.26);
+  box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14),0 0 90px rgba(255,90,130,.2);
+  transform:translateY(26px) scale(.96);opacity:0;
+  transition:transform .6s var(--ease),opacity .45s ease;
+}
+.modal.open .letter-card{transform:none;opacity:1;}
+.letter-card::before{
+  content:"";position:absolute;inset:9px;border-radius:22px;pointer-events:none;
+  border:1px solid rgba(255,218,170,.11);
+}
+.letter-card::-webkit-scrollbar{width:4px;}
+.letter-card::-webkit-scrollbar-thumb{background:rgba(255,210,160,.25);border-radius:4px;}
+.close{
+  position:absolute;top:13px;right:13px;z-index:3;width:36px;height:36px;padding:0;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  color:rgba(255,244,232,.85);font-size:21px;font-weight:400;line-height:1;
+  transition:background .25s,transform .2s var(--ease);
+}
+.close:hover{background:rgba(255,255,255,.12);}
+.close:active{transform:scale(.9);}
+.close:focus-visible{outline:2px solid rgba(255,226,180,.8);outline-offset:2px;}
+.letter-orn{display:flex;align-items:center;justify-content:center;gap:11px;margin:2px 0 14px;color:var(--gold);}
+.letter-orn .line{height:1px;width:38px;background:linear-gradient(90deg,transparent,rgba(255,211,147,.6));}
+.letter-orn .line.r{transform:scaleX(-1);}
+.letter-orn .spark-svg{width:17px;height:17px;filter:drop-shadow(0 0 8px rgba(255,200,120,.7));}
+.letter-kicker{
+  margin:0 0 10px;padding-left:.3em;
+  font-size:9.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);opacity:.9;
+}
+.letter-title{
+  margin:0 0 19px;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;
+  font-size:clamp(1.9rem,7.6vw,2.4rem);line-height:1.02;letter-spacing:-.015em;color:#fff3e1;
+}
+.letter-title .grad{display:inline-block;padding-bottom:.12em;margin-bottom:-.08em;filter:drop-shadow(0 0 20px rgba(255,130,140,.25));}
+.letter-body p{
+  margin:0 0 13px;font-size:15px;line-height:1.68;font-weight:400;letter-spacing:.004em;
+  color:rgba(255,246,236,.87);text-align:center;
+}
+.letter-body p:last-child{margin-bottom:0;}
+.letter-body em{
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:1.16em;
+  color:#ffd6a0;white-space:nowrap;
+}
+.letter-ps{
+  margin:17px auto 0;max-width:320px;font-size:12.5px;line-height:1.6;font-style:italic;
+  color:rgba(255,225,196,.82);text-wrap:balance;
+}
+.letter-sign{
+  margin:12px 0 0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.08rem;
+  color:rgba(255,225,196,.9);
+}
+.wish-btn{margin-top:20px;padding:14px 24px;font-size:14px;}
+.reveal{opacity:0;transform:translateY(10px);}
+.modal.open .reveal{animation:rise .7s var(--ease) both;animation-delay:var(--d,0s);}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none;}}
+
+/* ================= ТОСТ ================= */
+.toast{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:45;
+  transform:translate(-50%,-10px);width:max-content;max-width:calc(100vw - 36px);
+  padding:12px 20px;border-radius:22px;text-align:center;
+  background:linear-gradient(135deg,rgba(52,32,94,.88),rgba(22,13,48,.92));
+  border:1px solid rgba(255,218,170,.36);
+  box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 42px rgba(255,105,140,.22),inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  font-size:13px;font-weight:600;letter-spacing:.02em;line-height:1.45;color:#fff3e2;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .5s ease,transform .5s var(--ease),visibility 0s linear .5s;
+}
+.toast strong{display:block;font-weight:700;font-size:13.5px;color:#fff4e4;}
+.toast span{display:block;margin-top:1px;font-size:11.5px;font-weight:500;letter-spacing:.035em;color:rgba(255,228,205,.72);}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .5s ease,transform .5s var(--ease),visibility 0s linear 0s;}
+
+/* ================= АДАПТИВ ================= */
+@media (max-height:640px){
+  .intro-card{padding:26px 22px 20px;border-radius:28px;}
+  .orn{margin-bottom:10px;}
+  .eyebrow{margin-bottom:8px;}
+  .intro-sub{margin:12px auto 18px;font-size:13.5px;}
+  .btn{padding:14px 24px;}
+  .intro-note{margin-top:9px;}
+  .letter-card{padding:26px 22px 20px;}
+  .letter-title{margin-bottom:14px;}
+  .letter-body p{font-size:14px;line-height:1.62;margin-bottom:10px;}
+  .wish-btn{margin-top:15px;}
+}
+@media (max-height:470px) and (orientation:landscape){
+  .intro{align-items:flex-start;}
+  .intro-card{width:min(100%,520px);margin:auto 0;padding:20px 26px 18px;}
+  .orn{display:none;}
+  .intro-sub{margin:8px auto 14px;}
+  .intro-title{font-size:clamp(2.2rem,9vh,3rem);}
+  .letter-card{padding:20px 24px 18px;}
+  .letter-orn{margin-bottom:8px;}
+  .hud{gap:8px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);}
+}
+@media (prefers-reduced-motion:reduce){
+  .blob,.btn.primary::after,.hud-btn,.up{animation:none !important;}
+  #scene,.intro,.modal,.letter-card,.hud,.topbar{transition-duration:.01s !important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ФОН -->
+<div class="bg" aria-hidden="true">
+  <div class="blob a"></div>
+  <div class="blob b"></div>
+  <div class="blob c"></div>
+</div>
+
+<!-- 3D-СЦЕНА -->
+<canvas id="scene" aria-label="Объёмное сердце, которое можно вращать и приближать"></canvas>
+
+<!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+    <span>С Новым годом</span><span class="brand-year" id="brandYear">· 2027</span>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="resetBtn" type="button" aria-label="Сбросить ракурс" title="Сбросить ракурс">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.8 12a8.2 8.2 0 1 0 2.6-6"/><polyline points="3.6 4.4 3.6 8.8 8 8.8"/></svg>
+    </button>
+    <button class="icon-btn" id="musicBtn" type="button" aria-label="Выключить музыку" title="Выключить музыку">
+      <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ИНТРО -->
+<section class="intro" id="intro">
+  <div class="intro-card">
+    <div class="orn up" style="--d:.1s">
+      <span class="line"></span>
+      <svg class="spark-svg small" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+      <svg class="spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+      <svg class="spark-svg small" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+      <span class="line r"></span>
+    </div>
+    <p class="eyebrow up" style="--d:.2s">Для тебя · Новый год</p>
+    <h1 class="intro-title up" style="--d:.3s">С Новым<br><span class="grad">годом!</span></h1>
+    <p class="intro-sub up" id="introSub" style="--d:.42s">У меня для тебя кое-что особенное…</p>
+    <button class="btn primary up" id="openBtn" type="button" style="--d:.54s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+      <span id="openBtnText">Открыть подарок</span>
+    </button>
+    <p class="intro-note up" id="introNote" style="--d:.66s">лучше со звуком ♪</p>
+  </div>
+</section>
+
+<!-- НИЖНИЕ КНОПКИ -->
+<div class="hud" id="hud">
+  <button class="hud-btn" id="letterBtn" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <span id="letterBtnText">Открыть послание</span>
+  </button>
+  <div class="hint" id="hint">
+    <span>Потяни</span><i class="dot"></i><span>Приблизь</span><i class="dot"></i><span>Коснись сердца</span>
+  </div>
+</div>
+
+<!-- ПИСЬМО -->
+<div class="modal" id="letter" aria-hidden="true">
+  <div class="modal-backdrop" id="letterBackdrop"></div>
+  <article class="letter-card" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <button class="close" id="closeLetter" type="button" aria-label="Закрыть письмо">×</button>
+    <div class="letter-orn reveal" style="--d:.02s">
+      <span class="line"></span>
+      <svg class="spark-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+      <span class="line r"></span>
+    </div>
+    <p class="letter-kicker reveal" style="--d:.06s">Новый год · <span id="letterYear">2027</span></p>
+    <h2 class="letter-title reveal" id="letterTitle" style="--d:.12s">С Новым<br><span class="grad">годом!</span></h2>
+    <div class="letter-body" id="letterBody"></div>
+    <p class="letter-ps reveal" id="letterPs"></p>
+    <p class="letter-sign reveal" id="letterSign"></p>
+    <button class="btn primary wish-btn reveal" id="wishBtn" type="button" style="--d:.8s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.64 7.42 4.58 11.36 12 12-7.42.64-11.36 4.58-12 12-.64-7.42-4.58-11.36-12-12C7.42 11.36 11.36 7.42 12 0Z"/></svg>
+      <span>Загадать желание</span>
+    </button>
+  </article>
+</div>
+
+<!-- ТОСТ -->
+<div class="toast" id="toast" role="status" aria-live="polite"><strong id="toastTitle"></strong><span id="toastSub"></span></div>
+
+<script src="assets/three.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* =====================================================================
+     НАСТРОЙКИ — здесь можно всё поменять под себя
+     ===================================================================== */
+  const CONFIG = {
+    // Имя девушки. Если вписать, например "Аня", письмо начнётся с «С Новым годом, Аня!»
+    name: 'Настя',
+
+    // Год в подписях
+    year: '2027',
+
+    // Текст на стартовой карточке
+    introSubtitle: 'У меня для тебя кое-что особенное…',
+    openButton: 'Открыть подарок',
+    letterButton: 'Открыть послание',
+
+    // Абзацы письма. Можно использовать <em>текст</em> для золотого акцента.
+    letterParagraphs: [
+      'Пусть этот год будет к тебе так же добр, как ты — к этому миру. Пусть сбывается даже то, о чём ты никому не рассказываешь, а каждый день приносит повод улыбнуться.',
+      'А я под бой курантов загадаю своё. Оно очень простое: чтобы в моём новом году было как можно больше <em>тебя</em>. Твоего смеха, твоих сообщений, наших случайных разговоров.',
+      'И, может быть, однажды ты поймёшь, почему я так часто о тебе думаю… Впрочем, кажется, ты уже догадываешься.&nbsp;😉'
+    ],
+
+    // Приписка после письма (оставь пустым, если не нужна)
+    postscript: 'P.S. Если ты сейчас улыбнулась — значит, всё не зря.',
+
+    // Подпись (например, твоё имя). Пусто — подписи не будет.
+    signature: '',
+
+    // Включить нежную музыку (запускается после нажатия «Открыть подарок»)
+    music: true
+  };
+
+  /* =====================================================================
+     УТИЛИТЫ
+     ===================================================================== */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const nowSec = () => performance.now() / 1000;
+  const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* =====================================================================
+     DOM
+     ===================================================================== */
+  const body = document.body;
+  const canvas = $('#scene');
+  const intro = $('#intro');
+  const openBtn = $('#openBtn');
+  const letterBtn = $('#letterBtn');
+  const letterModal = $('#letter');
+  const letterCard = $('.letter-card');
+  const closeBtn = $('#closeLetter');
+  const letterBackdrop = $('#letterBackdrop');
+  const wishBtn = $('#wishBtn');
+  const musicBtn = $('#musicBtn');
+  const resetBtn = $('#resetBtn');
+  const hint = $('#hint');
+  const toast = $('#toast');
+  const letterPs = $('#letterPs');
+  const letterSign = $('#letterSign');
+
+  let started = false;
+  let modalOpen = false;
+  let toastTimer = null;
+  let musicWanted = !!CONFIG.music;
+
+  function renderConfig() {
+    $('#brandYear').textContent = '· ' + CONFIG.year;
+    $('#letterYear').textContent = CONFIG.year;
+    $('#introSub').textContent = CONFIG.introSubtitle;
+    $('#openBtnText').textContent = CONFIG.openButton;
+    $('#letterBtnText').textContent = CONFIG.letterButton;
+    $('#introNote').textContent = CONFIG.music ? 'лучше со звуком ♪' : '';
+
+    const name = escapeHtml(CONFIG.name.trim());
+    $('#letterTitle').innerHTML = name
+      ? `С Новым годом,<br><span class="grad">${name}!</span>`
+      : 'С Новым<br><span class="grad">годом!</span>';
+
+    const paras = Array.isArray(CONFIG.letterParagraphs) ? CONFIG.letterParagraphs : [];
+    $('#letterBody').innerHTML = paras.map((p, i) =>
+      `<p class="reveal" style="--d:${(0.22 + i * 0.13).toFixed(2)}s">${p}</p>`
+    ).join('');
+
+    let delay = 0.24 + paras.length * 0.13;
+    if (CONFIG.postscript) {
+      letterPs.innerHTML = CONFIG.postscript;
+      letterPs.style.display = '';
+      letterPs.style.setProperty('--d', delay.toFixed(2) + 's');
+      delay += 0.07;
+    } else {
+      letterPs.style.display = 'none';
+    }
+    if (CONFIG.signature) {
+      letterSign.textContent = CONFIG.signature;
+      letterSign.style.display = '';
+      letterSign.style.setProperty('--d', delay.toFixed(2) + 's');
+      delay += 0.07;
+    } else {
+      letterSign.style.display = 'none';
+    }
+    wishBtn.style.setProperty('--d', (delay + 0.06).toFixed(2) + 's');
+    updateMusicBtn();
+  }
+
+  function updateMusicBtn() {
+    musicBtn.classList.toggle('off', !musicWanted);
+    const label = musicWanted ? 'Выключить музыку' : 'Включить музыку';
+    musicBtn.setAttribute('aria-label', label);
+    musicBtn.title = label;
+  }
+
+  function markInteracted() {
+    if (hint) hint.classList.add('fade');
+  }
+
+  function showToast(title, subtitle = '') {
+    $('#toastTitle').textContent = title;
+    $('#toastSub').textContent = subtitle;
+    $('#toastSub').style.display = subtitle ? '' : 'none';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 4300);
+  }
+
+  /* =====================================================================
+     МУЗЫКА (нежная музыкальная шкатулка на Web Audio, без файлов)
+     ===================================================================== */
+  const Music = (() => {
+    let ctx = null, master = null, dry = null, timer = null;
+    let nextBarTime = 0, barIndex = 0;
+    const BPM = 72;
+    const BEAT = 60 / BPM;
+    const EIGHTH = BEAT / 2;
+
+    // Прогрессия: F — C/E — Dm7 — Bb (тёплая и светлая)
+    const BARS = [
+      { pad: [41, 53, 57, 60, 65], arp: [53, 60, 65, 69, 72, 69, 65, 60] },
+      { pad: [48, 52, 55, 60, 67], arp: [60, 67, 72, 76, 79, 76, 72, 67] },
+      { pad: [50, 57, 60, 65, 69], arp: [62, 69, 74, 77, 81, 77, 74, 69] },
+      { pad: [46, 53, 58, 62, 65], arp: [58, 65, 70, 74, 77, 74, 70, 65] }
+    ];
+
+    const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+    function makeImpulse(seconds, decay) {
+      const len = Math.floor(ctx.sampleRate * seconds);
+      const buf = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = buf.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+        }
+      }
+      return buf;
+    }
+
+    function init() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+
+      dry = ctx.createGain();
+      dry.gain.value = 0.86;
+      dry.connect(master);
+
+      const conv = ctx.createConvolver();
+      conv.buffer = makeImpulse(2.8, 2.4);
+      const wet = ctx.createGain();
+      wet.gain.value = 0.34;
+      dry.connect(conv);
+      conv.connect(wet);
+      wet.connect(master);
+      return true;
+    }
+
+    function pluck(freq, when, gain, dur) {
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, when);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), when + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      env.connect(dry);
+
+      const parts = [
+        { type: 'sine', mult: 1, g: 0.82 },
+        { type: 'sine', mult: 2.003, g: 0.2 },
+        { type: 'triangle', mult: 3.008, g: 0.055 }
+      ];
+      const end = when + dur + 0.1;
+      for (const p of parts) {
+        const o = ctx.createOscillator();
+        o.type = p.type;
+        o.frequency.value = freq * p.mult;
+        const pg = ctx.createGain();
+        pg.gain.value = p.g;
+        o.connect(pg);
+        pg.connect(env);
+        o.start(when);
+        o.stop(end);
+      }
+    }
+
+    function pad(notes, when, dur) {
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, when);
+      env.gain.linearRampToValueAtTime(0.05, when + 0.7);
+      env.gain.setValueAtTime(0.05, when + Math.max(0.8, dur - 0.9));
+      env.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.7);
+      const filt = ctx.createBiquadFilter();
+      filt.type = 'lowpass';
+      filt.frequency.value = 850;
+      filt.Q.value = 0.4;
+      env.connect(filt);
+      filt.connect(dry);
+
+      notes.forEach((m, i) => {
+        const o = ctx.createOscillator();
+        o.type = 'triangle';
+        o.frequency.value = mtof(m);
+        o.detune.value = (i - (notes.length - 1) / 2) * 3;
+        const og = ctx.createGain();
+        og.gain.value = 1 / notes.length;
+        o.connect(og);
+        og.connect(env);
+        o.start(when);
+        o.stop(when + dur + 0.9);
+      });
+    }
+
+    function scheduleBar(idx, when) {
+      const barIdx = idx % BARS.length;
+      const bar = BARS[barIdx];
+      const barDur = BEAT * 4;
+      pad(bar.pad, when, barDur);
+      bar.arp.forEach((m, i) => {
+        const accent = i === 0 ? 1.25 : (i === 4 ? 1.08 : 0.84);
+        pluck(mtof(m), when + i * EIGHTH + 0.005, 0.052 * accent, 1.9);
+      });
+      if (barIdx === 1 || barIdx === 3) {
+        pluck(mtof(bar.arp[4] + 12), when + 3 * BEAT + EIGHTH * 2, 0.017, 2.4);
+      }
+    }
+
+    function schedule() {
+      if (!ctx || !timer) return;
+      if (nextBarTime < ctx.currentTime - 0.15) nextBarTime = ctx.currentTime + 0.12;
+      while (nextBarTime < ctx.currentTime + 0.7) {
+        scheduleBar(barIndex, nextBarTime);
+        nextBarTime += BEAT * 4;
+        barIndex++;
+      }
+    }
+
+    function start() {
+      if (!ctx && !init()) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!timer) {
+        const t0 = ctx.currentTime + 0.16;
+        nextBarTime = t0;
+        barIndex = 0;
+        scheduleBar(0, t0);
+        barIndex = 1;
+        nextBarTime = t0 + BEAT * 4;
+        timer = setInterval(schedule, 90);
+      }
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(0.8, ctx.currentTime, 0.25);
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (master && ctx) master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
+    }
+
+    function suspend() {
+      if (ctx && ctx.state === 'running') { try { ctx.suspend(); } catch (e) {} }
+    }
+
+    function resume() {
+      if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    }
+
+    return { start, stop, suspend, resume };
+  })();
+
+  /* =====================================================================
+     3D-СЦЕНА
+     ===================================================================== */
+  let renderer = null, scene = null, camera = null;
+  let heartGroup = null, heartMesh = null, heartMat = null, haloPoints = null;
+  let glowPink = null, glowGold = null;
+  let galaxyPivot = null, galaxySpin = null, galaxySparkles = null;
+  let starField = null, starSparkles = null;
+  let snowGroup = null, snowLayers = [];
+  let orbitHearts = [];
+  let bursts = [];
+  let raycaster = null, pointerNdc = null;
+  let heartPts2D = [];
+  let textures = {};
+  let heartBoost = 0;
+  let view = null;
+  let clock = null, elapsed = 0;
+  let sceneReady = false;
+
+  const PHI_MIN = 0.58;
+  const PHI_MAX = 2.28;
+  const HEART_BASE_HEIGHT = 2.05;
+
+  /* ---------- 2D-контур сердца (используется для 3D-модели, ауры и спрайтов) ---------- */
+  function makeHeartOutline() {
+    const raw = [];
+    const N = 240;
+    for (let i = 0; i < N; i++) {
+      const t = (i / N) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      raw.push([x, y]);
+    }
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const [x, y] of raw) {
+      if (x < minX) minX = x; if (x > maxX) maxX = x;
+      if (y < minY) minY = y; if (y > maxY) maxY = y;
+    }
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    const s = HEART_BASE_HEIGHT / (maxY - minY);
+    return raw.map(([x, y]) => ({ x: (x - cx) * s, y: (y - cy) * s }));
+  }
+
+  /* ---------- Текстуры на canvas ---------- */
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h || w;
+    return c;
+  }
+
+  function makeDotTexture() {
+    const c = makeCanvas(128), g = c.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, 'rgba(255,255,255,1)');
+    gr.addColorStop(0.18, 'rgba(255,255,255,.92)');
+    gr.addColorStop(0.42, 'rgba(255,255,255,.32)');
+    gr.addColorStop(0.75, 'rgba(255,255,255,.06)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    return tex;
+  }
+
+  function makeGlowTexture() {
+    const c = makeCanvas(256), g = c.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)');
+    gr.addColorStop(0.22, 'rgba(255,255,255,.5)');
+    gr.addColorStop(0.52, 'rgba(255,255,255,.14)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 256, 256);
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    return tex;
+  }
+
+  function makeSparkTexture() {
+    const c = makeCanvas(128), g = c.getContext('2d');
+    g.translate(64, 64);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, 46);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)');
+    gr.addColorStop(0.3, 'rgba(255,255,255,.32)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr;
+    g.beginPath(); g.arc(0, 0, 46, 0, Math.PI * 2); g.fill();
+
+    g.fillStyle = 'rgba(255,255,255,.98)';
+    g.shadowColor = 'rgba(255,255,255,.9)';
+    g.shadowBlur = 8;
+    g.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
+      const r = i % 2 === 0 ? 60 : 6;
+      const px = Math.cos(a) * r, py = Math.sin(a) * r;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath(); g.fill();
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    return tex;
+  }
+
+  function makeHeartTexture() {
+    const c = makeCanvas(192), g = c.getContext('2d');
+    const S = 56;
+    g.translate(96, 99);
+    g.beginPath();
+    heartPts2D.forEach((p, i) => {
+      const x = p.x * S, y = -p.y * S;
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    });
+    g.closePath();
+    const grad = g.createLinearGradient(0, -60, 0, 60);
+    grad.addColorStop(0, '#ffe0ea');
+    grad.addColorStop(0.34, '#ff90b4');
+    grad.addColorStop(0.74, '#ff4e87');
+    grad.addColorStop(1, '#ff2c6e');
+    g.shadowColor = 'rgba(255,90,140,.95)';
+    g.shadowBlur = 16;
+    g.fillStyle = grad;
+    g.fill();
+    g.shadowBlur = 0;
+    const hl = g.createRadialGradient(-17, -27, 0, -17, -27, 27);
+    hl.addColorStop(0, 'rgba(255,255,255,.92)');
+    hl.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = hl;
+    g.beginPath(); g.arc(-17, -27, 27, 0, Math.PI * 2); g.fill();
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    return tex;
+  }
+
+  /* ---------- Карта окружения для бликов на сердце ---------- */
+  function makeEnvTexture() {
+    const size = 128;
+    const specs = [
+      { a: '#1b0c32', b: '#070412', spot: 'rgba(255,236,214,.96)', mid: 'rgba(255,130,170,.72)', x: 0.7, y: 0.3 },  // +X
+      { a: '#170a2c', b: '#06030f', spot: 'rgba(255,160,195,.85)', mid: 'rgba(255,90,140,.55)', x: 0.28, y: 0.36 }, // -X
+      { a: '#2a1650', b: '#0c0622', spot: 'rgba(255,248,236,1)', mid: 'rgba(255,205,150,.75)', x: 0.5, y: 0.42 },   // +Y
+      { a: '#0c0618', b: '#05020c', spot: 'rgba(255,125,165,.3)', mid: 'rgba(110,35,95,.35)', x: 0.5, y: 0.7 },     // -Y
+      { a: '#1f0e3c', b: '#080418', spot: 'rgba(255,228,198,.97)', mid: 'rgba(255,125,165,.68)', x: 0.32, y: 0.36 },// +Z
+      { a: '#0b0720', b: '#05030f', spot: 'rgba(205,180,255,.62)', mid: 'rgba(120,86,255,.42)', x: 0.66, y: 0.34 }  // -Z
+    ];
+    const faces = specs.map((s) => {
+      const c = makeCanvas(size), g = c.getContext('2d');
+      const lg = g.createLinearGradient(0, 0, size, size);
+      lg.addColorStop(0, s.a); lg.addColorStop(1, s.b);
+      g.fillStyle = lg; g.fillRect(0, 0, size, size);
+      const rg = g.createRadialGradient(s.x * size, s.y * size, 0, s.x * size, s.y * size, size * 0.62);
+      rg.addColorStop(0, s.spot); rg.addColorStop(0.36, s.mid); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg; g.fillRect(0, 0, size, size);
+      return c;
+    });
+    const tex = new THREE.CubeTexture(faces);
+    tex.needsUpdate = true;
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  /* ---------- Свет ---------- */
+  function buildLights() {
+    scene.add(new THREE.HemisphereLight(0x9ea8ff, 0x2a0820, 0.36));
+    const key = new THREE.PointLight(0xfff0dc, 1.9, 42, 2);
+    key.position.set(4.5, 5.5, 6.5);
+    scene.add(key);
+    const rim = new THREE.PointLight(0xff3d7f, 2.4, 36, 2);
+    rim.position.set(-6, -2.5, -4.5);
+    scene.add(rim);
+    const gold = new THREE.PointLight(0xffb060, 1.4, 36, 2);
+    gold.position.set(6, -4.5, 4.5);
+    scene.add(gold);
+    const front = new THREE.PointLight(0xffd0e0, 0.65, 32, 2);
+    front.position.set(-3, 3, 6);
+    scene.add(front);
+  }
+
+  /* ---------- Сердце: объёмная глянцевая модель + сияющая аура ---------- */
+  function buildHeart() {
+    heartGroup = new THREE.Group();
+    scene.add(heartGroup);
+
+    const shape = new THREE.Shape();
+    heartPts2D.forEach((p, i) => {
+      if (i === 0) shape.moveTo(p.x, p.y); else shape.lineTo(p.x, p.y);
+    });
+    shape.closePath();
+
+    const geo = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.5,
+      bevelEnabled: true,
+      bevelThickness: 0.3,
+      bevelSize: 0.25,
+      bevelSegments: 14,
+      steps: 1
+    });
+    geo.center();
+    geo.computeVertexNormals();
+
+    const env = makeEnvTexture();
+    heartMat = new THREE.MeshPhysicalMaterial({
+      color: new THREE.Color(0xcc0c41).convertSRGBToLinear(),
+      emissive: new THREE.Color(0x5c0622).convertSRGBToLinear(),
+      emissiveIntensity: 0.35,
+      roughness: 0.17,
+      metalness: 0.08,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+      reflectivity: 0.9,
+      envMap: env,
+      envMapIntensity: 1.0
+    });
+
+    heartMesh = new THREE.Mesh(geo, heartMat);
+    heartMesh.frustumCulled = false;
+    heartGroup.add(heartMesh);
+
+    // Аура из мерцающих частиц вокруг сердца (за его силуэтом)
+    const count = 2200;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const palette = [0xff5c93, 0xff86ae, 0xffb8cd, 0xffd28f, 0xffe6c4, 0xff3d7f, 0xfff3e6];
+    const c = new THREE.Color();
+    for (let i = 0; i < count; i++) {
+      const p = heartPts2D[(Math.random() * heartPts2D.length) | 0];
+      const m = 1.24 + Math.pow(Math.random(), 1.25) * 0.42;
+      const i3 = i * 3;
+      pos[i3] = p.x * m + rand(-0.07, 0.07);
+      pos[i3 + 1] = p.y * m + rand(-0.07, 0.07);
+      pos[i3 + 2] = rand(-0.9, 0.35);
+      c.setHex(palette[(Math.random() * palette.length) | 0]).convertSRGBToLinear();
+      const br = rand(0.85, 1.25);
+      col[i3] = c.r * br; col[i3 + 1] = c.g * br; col[i3 + 2] = c.b * br;
+    }
+    const haloGeo = new THREE.BufferGeometry();
+    haloGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    haloGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const haloMat = new THREE.PointsMaterial({
+      size: 0.078, map: textures.dot, transparent: true, opacity: 0.92,
+      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    haloPoints = new THREE.Points(haloGeo, haloMat);
+    haloPoints.frustumCulled = false;
+    heartGroup.add(haloPoints);
+
+    // Мягкое свечение позади сердца (каждый кадр ставим его со стороны, противоположной камере)
+    const glowMatPink = new THREE.SpriteMaterial({
+      map: textures.glow, color: 0xff4f88, transparent: true, opacity: 0.5,
+      blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
+    });
+    glowPink = new THREE.Sprite(glowMatPink);
+    glowPink.scale.set(5.2, 5.2, 1);
+    scene.add(glowPink);
+
+    const glowMatGold = new THREE.SpriteMaterial({
+      map: textures.glow, color: 0xffb46b, transparent: true, opacity: 0.26,
+      blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
+    });
+    glowGold = new THREE.Sprite(glowMatGold);
+    glowGold.scale.set(3.0, 3.0, 1);
+    scene.add(glowGold);
+  }
+
+  /* ---------- Галактика вокруг сердца ---------- */
+  function buildGalaxy() {
+    galaxyPivot = new THREE.Group();
+    galaxyPivot.rotation.set(0.88, 0, -0.2);
+    scene.add(galaxyPivot);
+    galaxySpin = new THREE.Group();
+    galaxyPivot.add(galaxySpin);
+
+    const arms = 3, R0 = 2.45, R1 = 8.2, twist = 2.5;
+    const count = 4200;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const cIn = new THREE.Color(0xffd9a3).convertSRGBToLinear();
+    const cMid = new THREE.Color(0xff6f9f).convertSRGBToLinear();
+    const cOut = new THREE.Color(0x8f7dff).convertSRGBToLinear();
+    const cWhite = new THREE.Color(0xfff4e6).convertSRGBToLinear();
+    const tmp = new THREE.Color();
+
+    for (let i = 0; i < count; i++) {
+      let r, a, z, t;
+      const haze = i % 5 === 0;
+      t = Math.pow(Math.random(), haze ? 0.8 : 0.68);
+      r = R0 + t * (R1 - R0);
+      if (haze) {
+        a = Math.random() * Math.PI * 2;
+        z = rand(-0.35, 0.35) * (0.4 + t);
+      } else {
+        const arm = i % arms;
+        const spread = (Math.random() + Math.random() + Math.random() - 1.5) * (0.28 + 0.32 * t);
+        a = arm * (Math.PI * 2 / arms) + Math.log(r / R0) * twist + spread;
+        z = rand(-0.5, 0.5) * (0.08 + 0.22 * t) + Math.sin(a * 2.3) * 0.06;
+      }
+      const i3 = i * 3;
+      pos[i3] = Math.cos(a) * r;
+      pos[i3 + 1] = Math.sin(a) * r;
+      pos[i3 + 2] = z;
+
+      const rr = Math.random();
+      if (rr < 0.16) tmp.copy(cWhite).lerp(cIn, Math.random() * 0.5);
+      else if (t < 0.5) tmp.copy(cIn).lerp(cMid, t / 0.5);
+      else tmp.copy(cMid).lerp(cOut, (t - 0.5) / 0.5);
+      const br = (haze ? 0.78 : 1.06) + 0.34 * (1 - t);
+      col[i3] = tmp.r * br; col[i3 + 1] = tmp.g * br; col[i3 + 2] = tmp.b * br;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({
+      size: 0.085, map: textures.dot, transparent: true, opacity: 0.96,
+      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    const galaxy = new THREE.Points(geo, mat);
+    galaxy.frustumCulled = false;
+    galaxySpin.add(galaxy);
+
+    // Крупные мерцающие звёздочки в рукавах галактики
+    const sc = 170;
+    const spos = new Float32Array(sc * 3);
+    const scol = new Float32Array(sc * 3);
+    const sparkPalette = [0xffd9a3, 0xffa3c0, 0xffffff, 0xffb86b, 0xc5b4ff];
+    for (let i = 0; i < sc; i++) {
+      const t = Math.random();
+      const r = R0 + t * (R1 - R0);
+      const arm = i % arms;
+      const a = arm * (Math.PI * 2 / arms) + Math.log(r / R0) * twist + rand(-0.25, 0.25);
+      const i3 = i * 3;
+      spos[i3] = Math.cos(a) * r;
+      spos[i3 + 1] = Math.sin(a) * r;
+      spos[i3 + 2] = rand(-0.2, 0.2);
+      tmp.setHex(sparkPalette[(Math.random() * sparkPalette.length) | 0]).convertSRGBToLinear();
+      const br = rand(0.85, 1.15);
+      scol[i3] = tmp.r * br; scol[i3 + 1] = tmp.g * br; scol[i3 + 2] = tmp.b * br;
+    }
+    const sgeo = new THREE.BufferGeometry();
+    sgeo.setAttribute('position', new THREE.BufferAttribute(spos, 3));
+    sgeo.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+    const smat = new THREE.PointsMaterial({
+      size: 0.26, map: textures.spark, transparent: true, opacity: 0.88,
+      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    galaxySparkles = new THREE.Points(sgeo, smat);
+    galaxySparkles.frustumCulled = false;
+    galaxySpin.add(galaxySparkles);
+  }
+
+  /* ---------- Звёздное небо ---------- */
+  function buildStars() {
+    const count = 850;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const palette = [0xffffff, 0xc8d4ff, 0xffd9a3, 0xffa6c4, 0xb4a2ff, 0xfff1dd];
+    const c = new THREE.Color();
+    for (let i = 0; i < count; i++) {
+      const u = Math.random() * 2 - 1;
+      const phi = Math.random() * Math.PI * 2;
+      const s = Math.sqrt(1 - u * u);
+      const r = 30 + Math.random() * 46;
+      const i3 = i * 3;
+      pos[i3] = r * s * Math.cos(phi);
+      pos[i3 + 1] = r * u;
+      pos[i3 + 2] = r * s * Math.sin(phi);
+      c.setHex(palette[(Math.random() * palette.length) | 0]).convertSRGBToLinear();
+      const br = rand(0.42, 1.05);
+      col[i3] = c.r * br; col[i3 + 1] = c.g * br; col[i3 + 2] = c.b * br;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({
+      size: 2.0, map: textures.dot, transparent: true, opacity: 0.85,
+      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: false
+    });
+    starField = new THREE.Points(geo, mat);
+    starField.frustumCulled = false;
+    scene.add(starField);
+
+    const sc = 80;
+    const spos = new Float32Array(sc * 3);
+    const scol = new Float32Array(sc * 3);
+    const sp = [0xffd9a3, 0xffa6c4, 0xffffff, 0xffc27a, 0xbfb0ff];
+    for (let i = 0; i < sc; i++) {
+      const u = Math.random() * 2 - 1;
+      const phi = Math.random() * Math.PI * 2;
+      const s = Math.sqrt(1 - u * u);
+      const r = 28 + Math.random() * 34;
+      const i3 = i * 3;
+      spos[i3] = r * s * Math.cos(phi);
+      spos[i3 + 1] = r * u;
+      spos[i3 + 2] = r * s * Math.sin(phi);
+      c.setHex(sp[(Math.random() * sp.length) | 0]).convertSRGBToLinear();
+      const br = rand(0.7, 1.15);
+      scol[i3] = c.r * br; scol[i3 + 1] = c.g * br; scol[i3 + 2] = c.b * br;
+    }
+    const sgeo = new THREE.BufferGeometry();
+    sgeo.setAttribute('position', new THREE.BufferAttribute(spos, 3));
+    sgeo.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+    const smat = new THREE.PointsMaterial({
+      size: 5.0, map: textures.spark, transparent: true, opacity: 0.85,
+      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: false
+    });
+    starSparkles = new THREE.Points(sgeo, smat);
+    starSparkles.frustumCulled = false;
+    scene.add(starSparkles);
+  }
+
+  /* ---------- Снег (летит вокруг камеры, поэтому виден всегда) ---------- */
+  function buildSnow() {
+    snowGroup = new THREE.Group();
+    scene.add(snowGroup);
+
+    function makeLayer(count, size, opacity, speedMin, speedMax) {
+      const pos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+      const data = [];
+      const c = new THREE.Color();
+      for (let i = 0; i < count; i++) {
+        const i3 = i * 3;
+        pos[i3] = rand(-13, 13);
+        pos[i3 + 1] = rand(-10, 12);
+        pos[i3 + 2] = rand(-13, 13);
+        const warm = Math.random();
+        if (warm < 0.2) c.setRGB(1, 0.9, 0.82);
+        else if (warm < 0.4) c.setRGB(1, 0.82, 0.9);
+        else c.setRGB(0.96, 0.97, 1);
+        const br = rand(0.55, 1.0);
+        col[i3] = c.r * br; col[i3 + 1] = c.g * br; col[i3 + 2] = c.b * br;
+        data.push({
+          speed: rand(speedMin, speedMax),
+          sway: rand(0.14, 0.5),
+          phase: rand(0.5, 1.6),
+          offset: rand(0, Math.PI * 2),
+          wind: rand(-0.08, 0.12)
+        });
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const mat = new THREE.PointsMaterial({
+        size, map: textures.dot, transparent: true, opacity,
+        vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+      });
+      const points = new THREE.Points(geo, mat);
+      points.frustumCulled = false;
+      snowGroup.add(points);
+      snowLayers.push({ points, geo, pos, data, count });
+    }
+
+    makeLayer(420, 0.16, 0.66, 0.5, 1.25);
+    makeLayer(55, 0.5, 0.18, 0.22, 0.55);
+  }
+
+  /* ---------- Парящие сердечки вокруг ---------- */
+  function buildOrbitHearts() {
+    const count = 12;
+    for (let i = 0; i < count; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: textures.heart, color: 0xffffff, transparent: true, opacity: 0.8,
+        blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true
+      });
+      const sprite = new THREE.Sprite(mat);
+      const baseScale = rand(0.22, 0.5) * (i < 3 ? 1.15 : 1);
+      sprite.scale.set(baseScale * 1.12, baseScale, 1);
+      scene.add(sprite);
+      orbitHearts.push({
+        sprite,
+        angle: rand(0, Math.PI * 2),
+        radius: rand(2.7, 5.6),
+        y: rand(-2.3, 2.6),
+        yAmp: rand(0.15, 0.45),
+        speed: rand(0.1, 0.26) * (Math.random() < 0.5 ? -1 : 1),
+        phase: rand(0, Math.PI * 2),
+        baseOp: rand(0.42, 0.82)
+      });
+    }
+  }
+
+  /* ---------- Вспышки-фейерверки ---------- */
+  function spawnBurstAt(x, y, z, opts = {}) {
+    if (!scene) return;
+    const count = opts.count || 180;
+    const speedMin = opts.speedMin != null ? opts.speedMin : 0.8;
+    const speedMax = opts.speedMax != null ? opts.speedMax : 5.5;
+    const life = opts.life != null ? opts.life : 2.2;
+    const size = opts.size != null ? opts.size : 0.13;
+    const gravity = opts.gravity != null ? opts.gravity : 1.35;
+    const drag = opts.drag != null ? opts.drag : 0.985;
+    const lift = opts.lift != null ? opts.lift : 0.1;
+    const palette = opts.colors || [0xffd28a, 0xff8fb3, 0xff4d87, 0xfff3e6, 0xffb86b, 0xc0a8ff];
+
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    const vel = new Float32Array(count * 3);
+    const c = new THREE.Color();
+    for (let i = 0; i < count; i++) {
+      const i3 = i * 3;
+      pos[i3] = x + rand(-0.14, 0.14);
+      pos[i3 + 1] = y + rand(-0.14, 0.14);
+      pos[i3 + 2] = z + rand(-0.14, 0.14);
+      let ux = rand(-1, 1), uy = rand(-1, 1), uz = rand(-1, 1);
+      const len = Math.hypot(ux, uy, uz) || 1;
+      ux /= len; uy /= len; uz /= len;
+      const sp = speedMin + Math.pow(Math.random(), 1.7) * (speedMax - speedMin);
+      vel[i3] = ux * sp;
+      vel[i3 + 1] = (uy + lift) * sp;
+      vel[i3 + 2] = uz * sp * 0.75;
+      c.setHex(palette[(Math.random() * palette.length) | 0]).convertSRGBToLinear();
+      col[i3] = c.r; col[i3 + 1] = c.g; col[i3 + 2] = c.b;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = new THREE.PointsMaterial({
+      size, map: opts.map || textures.spark, transparent: true, opacity: 1,
+      vertexColors: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+    });
+    const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
+    scene.add(pts);
+    bursts.push({ pts, pos, vel, age: 0, life, size, gravity, drag });
+  }
+
+  function spawnHeartBurstAt(x, y, z, count = 20) {
+    spawnBurstAt(x, y, z, {
+      count,
+      speedMin: 0.6,
+      speedMax: 2.5,
+      life: 3.1,
+      size: 0.42,
+      gravity: -0.12,
+      drag: 0.975,
+      lift: 0.5,
+      map: textures.heart,
+      colors: [0xffffff, 0xffd0de, 0xff8fb3, 0xffb08a, 0xff6f9f]
+    });
+  }
+
+  function updateBursts(dt) {
+    for (let b = bursts.length - 1; b >= 0; b--) {
+      const burst = bursts[b];
+      burst.age += dt;
+      const k = Math.max(0, 1 - burst.age / burst.life);
+      const damp = Math.pow(burst.drag, dt * 60);
+      for (let i = 0; i < burst.vel.length; i += 3) {
+        burst.vel[i] *= damp;
+        burst.vel[i + 1] = burst.vel[i + 1] * damp - burst.gravity * dt;
+        burst.vel[i + 2] *= damp;
+        burst.pos[i] += burst.vel[i] * dt;
+        burst.pos[i + 1] += burst.vel[i + 1] * dt;
+        burst.pos[i + 2] += burst.vel[i + 2] * dt;
+      }
+      burst.pts.geometry.attributes.position.needsUpdate = true;
+      burst.pts.material.opacity = Math.pow(k, 1.35);
+      burst.pts.material.size = burst.size * (0.62 + 0.38 * k);
+      if (burst.age >= burst.life) {
+        scene.remove(burst.pts);
+        burst.pts.geometry.dispose();
+        burst.pts.material.dispose();
+        bursts.splice(b, 1);
+      }
+    }
+  }
+
+  /* ---------- Камера и управление ---------- */
+  function computeBaseRadius() {
+    const w = window.innerWidth, h = Math.max(1, window.innerHeight);
+    const aspect = w / h;
+    let base;
+    if (aspect < 0.62) base = 12.1;
+    else if (aspect < 0.9) base = 10.8;
+    else if (aspect < 1.25) base = 9.6;
+    else base = 8.4;
+    if (!view) return base;
+    view.baseRadius = base;
+    view.minR = base * 0.54;
+    view.maxR = base * 1.85;
+    return base;
+  }
+
+  function updateCamera(dt) {
+    if (!view) return;
+    const k = 1 - Math.exp(-dt * 7.0);
+    if (!view.dragging) {
+      view.thetaT += view.velTheta * dt * 60;
+      view.phiT += view.velPhi * dt * 60;
+      const damp = Math.pow(0.92, dt * 60);
+      view.velTheta *= damp;
+      view.velPhi *= damp;
+      view.phiT = clamp(view.phiT, PHI_MIN, PHI_MAX);
+      if (!modalOpen && nowSec() - view.lastInteract > 2.4) {
+        view.thetaT += view.autoSpeed * dt * (started ? 1 : 0.5);
+      }
+    }
+    view.radiusT = clamp(view.radiusT, view.minR, view.maxR);
+    view.theta += (view.thetaT - view.theta) * k;
+    view.phi += (view.phiT - view.phi) * k;
+    view.radius += (view.radiusT - view.radius) * (1 - Math.exp(-dt * 6.0));
+
+    const sinPhi = Math.sin(view.phi);
+    camera.position.set(
+      view.radius * sinPhi * Math.sin(view.theta),
+      view.radius * Math.cos(view.phi),
+      view.radius * sinPhi * Math.cos(view.theta)
+    );
+    camera.lookAt(0, 0, 0);
+  }
+
+  function resetView(withKick = true) {
+    if (!view) return;
+    view.velTheta = 0;
+    view.velPhi = 0;
+    view.phiT = 1.32;
+    view.radiusT = view.baseRadius;
+    const turns = Math.round((view.theta - (-0.08)) / (Math.PI * 2));
+    view.thetaT = -0.08 + turns * Math.PI * 2;
+    view.lastInteract = nowSec();
+    if (withKick) kickHeart(0.25);
+  }
+
+  function kickHeart(amount) {
+    if (!scene) return;
+    heartBoost = Math.max(heartBoost, amount);
+  }
+
+  function raycastHeart(clientX, clientY) {
+    if (!heartMesh || !camera) return false;
+    const rect = canvas.getBoundingClientRect();
+    pointerNdc.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNdc.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNdc, camera);
+    const hits = raycaster.intersectObject(heartMesh, false);
+    return hits.length > 0;
+  }
+
+  function handleTap(clientX, clientY) {
+    markInteracted();
+    if (!started || modalOpen || !camera) return;
+    if (raycastHeart(clientX, clientY)) {
+      kickHeart(1.1);
+      openLetter();
+    }
+  }
+
+  function setupControls() {
+    const hoverable = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+
+    /* --- мышь --- */
+    let mouseDown = false, lastX = 0, lastY = 0, downT = 0, moved = 0;
+
+    canvas.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      mouseDown = true;
+      view.dragging = true;
+      view.velTheta = 0; view.velPhi = 0;
+      view.lastInteract = nowSec();
+      lastX = e.clientX; lastY = e.clientY;
+      downT = performance.now(); moved = 0;
+      canvas.classList.add('grabbing');
+      markInteracted();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!mouseDown) {
+        if (hoverable && started && !modalOpen) {
+          const hit = raycastHeart(e.clientX, e.clientY);
+          canvas.classList.toggle('pointing', hit);
+        }
+        return;
+      }
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      const k = 0.0052;
+      view.thetaT -= dx * k;
+      view.phiT = clamp(view.phiT - dy * k * 0.8, PHI_MIN, PHI_MAX);
+      view.velTheta = -dx * k * 0.45;
+      view.velPhi = -dy * k * 0.8 * 0.45;
+      view.lastInteract = nowSec();
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!mouseDown) return;
+      mouseDown = false;
+      view.dragging = false;
+      view.lastInteract = nowSec();
+      canvas.classList.remove('grabbing');
+      if (moved < 6 && performance.now() - downT < 450) handleTap(e.clientX, e.clientY);
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      view.radiusT = clamp(view.radiusT * Math.exp(e.deltaY * 0.0011), view.minR, view.maxR);
+      view.lastInteract = nowSec();
+      markInteracted();
+    }, { passive: false });
+
+    /* --- касания --- */
+    let tLastX = 0, tLastY = 0, tStartX = 0, tStartY = 0, tStartT = 0, tMoved = 0;
+    let pinchDist = 0, hadMulti = false;
+    const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      view.lastInteract = nowSec();
+      markInteracted();
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        tLastX = tStartX = t.clientX;
+        tLastY = tStartY = t.clientY;
+        tStartT = performance.now();
+        tMoved = 0; hadMulti = false; pinchDist = 0;
+        view.dragging = true;
+        view.velTheta = 0; view.velPhi = 0;
+      } else if (e.touches.length >= 2) {
+        hadMulti = true;
+        view.dragging = false;
+        view.velTheta = 0; view.velPhi = 0;
+        pinchDist = dist(e.touches[0], e.touches[1]);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      view.lastInteract = nowSec();
+      if (e.touches.length === 1 && !hadMulti) {
+        const t = e.touches[0];
+        const dx = t.clientX - tLastX, dy = t.clientY - tLastY;
+        tLastX = t.clientX; tLastY = t.clientY;
+        tMoved += Math.abs(dx) + Math.abs(dy);
+        const k = 0.006;
+        view.thetaT -= dx * k;
+        view.phiT = clamp(view.phiT - dy * k * 0.8, PHI_MIN, PHI_MAX);
+        view.velTheta = -dx * k * 0.5;
+        view.velPhi = -dy * k * 0.8 * 0.5;
+      } else if (e.touches.length >= 2) {
+        hadMulti = true;
+        view.dragging = false;
+        const d = dist(e.touches[0], e.touches[1]);
+        if (pinchDist > 0 && d > 0) {
+          view.radiusT = clamp(view.radiusT * (pinchDist / d), view.minR, view.maxR);
+        }
+        pinchDist = d;
+      }
+    }, { passive: false });
+
+    const endTouch = (e) => {
+      e.preventDefault();
+      view.lastInteract = nowSec();
+      const remaining = e.touches.length;
+      if (remaining === 0) {
+        const wasTap = !hadMulti && tMoved < 10 && performance.now() - tStartT < 420;
+        view.dragging = false;
+        pinchDist = 0; hadMulti = false;
+        if (wasTap && e.changedTouches.length >= 1) {
+          const t = e.changedTouches[0];
+          handleTap(t.clientX, t.clientY);
+        }
+      } else if (remaining === 1) {
+        const t = e.touches[0];
+        tLastX = t.clientX; tLastY = t.clientY;
+        hadMulti = true; pinchDist = 0;
+        view.velTheta = 0; view.velPhi = 0;
+      } else {
+        pinchDist = dist(e.touches[0], e.touches[1]);
+      }
+    };
+    canvas.addEventListener('touchend', endTouch, { passive: false });
+    canvas.addEventListener('touchcancel', endTouch, { passive: false });
+
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach((ev) => {
+      canvas.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+    });
+    canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+
+  function onResize() {
+    if (!renderer || !view) return;
+    const w = window.innerWidth, h = Math.max(1, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    const oldBase = view.baseRadius;
+    const ratio = view.radiusT / oldBase;
+    const newBase = computeBaseRadius();
+    view.radiusT = started ? clamp(newBase * ratio, view.minR, view.maxR) : newBase * 1.36;
+    if (!started) view.radius = Math.max(view.radius, view.radiusT);
+  }
+
+  /* ---------- Анимация сцены ---------- */
+  function updateSnow(dt, t) {
+    snowGroup.position.copy(camera.position);
+    for (const layer of snowLayers) {
+      const arr = layer.pos;
+      for (let i = 0; i < layer.count; i++) {
+        const d = layer.data[i];
+        const i3 = i * 3;
+        arr[i3 + 1] -= d.speed * dt;
+        arr[i3] += (Math.sin(t * d.phase + d.offset) * d.sway + d.wind) * dt;
+        arr[i3 + 2] += Math.cos(t * d.phase * 0.7 + d.offset) * d.sway * 0.4 * dt;
+        if (arr[i3 + 1] < -10) {
+          arr[i3 + 1] = 12;
+          arr[i3] = rand(-13, 13);
+          arr[i3 + 2] = rand(-13, 13);
+        }
+      }
+      layer.geo.attributes.position.needsUpdate = true;
+    }
+  }
+
+  function updateScene(dt, t) {
+    // Сердце: мягкое сердцебиение + отклик на касание
+    heartBoost *= Math.exp(-dt * 2.6);
+    const cycle = 1.28;
+    const bt = t % cycle;
+    const b1 = (bt - 0.06) / 0.055;
+    const b2 = (bt - 0.23) / 0.05;
+    const beat = Math.exp(-b1 * b1) + 0.55 * Math.exp(-b2 * b2);
+    const extra = Math.min(heartBoost, 2.2);
+    const s = 1 + 0.045 * beat + 0.1 * extra;
+    heartGroup.scale.setScalar(s);
+    heartGroup.position.y = Math.sin(t * 0.85) * 0.07;
+    heartGroup.rotation.y = Math.sin(t * 0.4) * 0.24;
+    heartGroup.rotation.x = Math.sin(t * 0.3) * 0.08;
+    heartGroup.rotation.z = Math.sin(t * 0.23) * 0.03;
+    heartMat.emissiveIntensity = 0.55 + 0.12 * beat + 0.2 * extra;
+    haloPoints.material.opacity = 0.82 + 0.12 * Math.sin(t * 2.1 + 1.0);
+    haloPoints.rotation.z = Math.sin(t * 0.35) * 0.05;
+
+    // Свечение всегда позади сердца относительно камеры — получается ореол вокруг силуэта
+    const camLen = camera.position.length() || 1;
+    const bx = camera.position.x / camLen, by = camera.position.y / camLen, bz = camera.position.z / camLen;
+    glowPink.position.set(-bx * 1.25, -by * 1.25 + heartGroup.position.y, -bz * 1.25);
+    glowGold.position.set(-bx * 1.1 + 0.25, -by * 1.1 + 0.3, -bz * 1.1);
+    const glowPulse = 1 + 0.06 * beat + 0.16 * extra;
+    glowPink.scale.set(5.2 * glowPulse, 5.2 * glowPulse, 1);
+    glowPink.material.opacity = 0.46 + 0.06 * beat + 0.16 * extra;
+    glowGold.scale.set(3.0 * glowPulse, 3.0 * glowPulse, 1);
+    glowGold.material.opacity = 0.24 + 0.04 * beat + 0.1 * extra;
+
+    // Галактика
+    galaxySpin.rotation.z += dt * 0.085;
+    galaxyPivot.rotation.x = 0.88 + Math.sin(t * 0.22) * 0.035;
+    galaxyPivot.rotation.z = -0.2 + Math.sin(t * 0.18) * 0.03;
+    galaxySparkles.material.opacity = 0.76 + 0.22 * Math.sin(t * 1.7);
+
+    // Звёзды
+    starField.rotation.y = t * 0.0045;
+    starField.material.opacity = 0.8 + 0.1 * Math.sin(t * 0.9);
+    starSparkles.material.opacity = 0.72 + 0.28 * Math.sin(t * 1.15 + 0.4);
+
+    // Парящие сердечки
+    for (const h of orbitHearts) {
+      h.angle += h.speed * dt;
+      h.sprite.position.set(
+        Math.cos(h.angle) * h.radius,
+        h.y + Math.sin(t * 0.7 + h.phase) * h.yAmp,
+        Math.sin(h.angle) * h.radius
+      );
+      h.sprite.material.opacity = h.baseOp * (0.72 + 0.28 * Math.sin(t * 1.3 + h.phase));
+    }
+
+    updateSnow(dt, t);
+    updateBursts(dt);
+  }
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!renderer) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    elapsed += dt;
+    updateCamera(dt);
+    updateScene(dt, elapsed);
+    renderer.render(scene, camera);
+  }
+
+  function initScene() {
+    if (typeof THREE === 'undefined') throw new Error('three.js не загрузился');
+    heartPts2D = makeHeartOutline();
+
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.setClearColor(0x000000, 0);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(45, window.innerWidth / Math.max(1, window.innerHeight), 0.1, 200);
+    raycaster = new THREE.Raycaster();
+    pointerNdc = new THREE.Vector2();
+    clock = new THREE.Clock();
+
+    textures.dot = makeDotTexture();
+    textures.glow = makeGlowTexture();
+    textures.spark = makeSparkTexture();
+    textures.heart = makeHeartTexture();
+
+    buildLights();
+    buildHeart();
+    buildGalaxy();
+    buildStars();
+    buildSnow();
+    buildOrbitHearts();
+
+    view = {
+      theta: -0.08, phi: 1.32, radius: 0,
+      thetaT: -0.08, phiT: 1.32, radiusT: 0,
+      baseRadius: 10, minR: 5.5, maxR: 18,
+      velTheta: 0, velPhi: 0, dragging: false,
+      lastInteract: -100, autoSpeed: 0.085
+    };
+    const base = computeBaseRadius();
+    view.radius = view.radiusT = base * 1.36;
+    view.phi = view.phiT = 1.32;
+
+    renderer.setSize(window.innerWidth, Math.max(1, window.innerHeight), false);
+    updateCamera(0.016);
+    updateScene(0.016, 0);
+    renderer.render(scene, camera);
+
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', () => setTimeout(onResize, 250));
+    setupControls();
+
+    sceneReady = true;
+    canvas.classList.add('ready');
+    requestAnimationFrame(animate);
+  }
+
+  /* =====================================================================
+     СЦЕНАРИЙ
+     ===================================================================== */
+  function startExperience() {
+    if (started) return;
+    started = true;
+    body.classList.add('started');
+    intro.classList.add('hidden');
+    intro.setAttribute('aria-hidden', 'true');
+    if (musicWanted) Music.start();
+    updateMusicBtn();
+    resetView(false);
+    kickHeart(0.7);
+    setTimeout(() => {
+      spawnBurstAt(0, 0.1, 0.6, { count: 170, speedMin: 0.8, speedMax: 4.2, life: 2.3, size: 0.12 });
+      spawnHeartBurstAt(0, 0.1, 0.5, 10);
+    }, 520);
+    setTimeout(() => { try { openBtn.blur(); } catch (e) {} }, 60);
+  }
+
+  function openLetter() {
+    if (!started || modalOpen) return;
+    modalOpen = true;
+    if (letterCard) letterCard.scrollTop = 0;
+    letterModal.classList.add('open');
+    letterModal.setAttribute('aria-hidden', 'false');
+    body.classList.add('modal-open');
+    kickHeart(0.65);
+    markInteracted();
+    setTimeout(() => {
+      try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
+    }, 420);
+  }
+
+  function closeLetter() {
+    if (!modalOpen) return;
+    modalOpen = false;
+    letterModal.classList.remove('open');
+    letterModal.setAttribute('aria-hidden', 'true');
+    body.classList.remove('modal-open');
+    try { letterBtn.focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function makeWish() {
+    closeLetter();
+    kickHeart(1.9);
+    spawnBurstAt(0, 0, 0.4, { count: 300, speedMin: 1.0, speedMax: 6.8, life: 2.6, size: 0.14 });
+    spawnHeartBurstAt(0, 0, 0.5, 22);
+    setTimeout(() => {
+      spawnBurstAt(-1.8, 1.2, 0.2, { count: 90, speedMin: 0.6, speedMax: 3.2, life: 1.9, size: 0.1 });
+    }, 230);
+    setTimeout(() => {
+      spawnBurstAt(1.7, -0.6, -0.2, { count: 90, speedMin: 0.6, speedMax: 3.2, life: 1.9, size: 0.1 });
+    }, 460);
+    showToast('Желание загадано ✨', 'Пусть обязательно сбудется!');
+  }
+
+  function boot() {
+    renderConfig();
+
+    openBtn.addEventListener('click', startExperience);
+    letterBtn.addEventListener('click', openLetter);
+    closeBtn.addEventListener('click', closeLetter);
+    letterBackdrop.addEventListener('click', closeLetter);
+    wishBtn.addEventListener('click', makeWish);
+
+    musicBtn.addEventListener('click', () => {
+      musicWanted = !musicWanted;
+      updateMusicBtn();
+      if (musicWanted) Music.start(); else Music.stop();
+    });
+    resetBtn.addEventListener('click', () => resetView(true));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalOpen) { e.preventDefault(); closeLetter(); }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) Music.suspend();
+      else if (started && musicWanted) Music.resume();
+    });
+
+    // возобновляем звук после сворачивания/звонка на телефоне
+    const wakeAudio = () => { if (started && musicWanted) Music.resume(); };
+    document.addEventListener('touchstart', wakeAudio, { passive: true });
+    document.addEventListener('click', wakeAudio);
+
+    try {
+      initScene();
+    } catch (err) {
+      // Если WebGL недоступен — страница всё равно работает: остаются фон, письмо и музыка
+      console.warn('3D-сцена недоступна:', err);
+      canvas.style.display = 'none';
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
